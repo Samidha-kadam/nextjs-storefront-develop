@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <h2 align="center">KiboCommerce & Next.JS</h2>
 
 <p align="center">
@@ -90,3 +91,7 @@ npm run test # run unit / integration tests
 
 All contributions welcome!
 
+=======
+# nextjs-storefront-develop
+Modern eCommerce web application built with Next.js, React, Tailwind CSS, and GraphQL. Features product browsing, category navigation, search, wishlist, and cart functionality with a responsive UI.
+>>>>>>> 268f8275d1049bcfbec5e75ee4bc9d4aa2ec8962
