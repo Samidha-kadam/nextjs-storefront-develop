@@ -36,7 +36,7 @@
     "@hookform/resolvers": "^2.8.8",
     "@kibocommerce/graphql-client": "1.0.3-beta.10",
     "@mui/icons-material": "^5.10.16",
-    "@mui/lab": "^5.0.0-alpha.123",
+    "@mui/lab": "^6.0.0-dev.20240529-082515-213b5e33ab",
     "@mui/material": "^5.10.16",
     "@mui/x-date-pickers": "^5.0.13",
     "@paypal/react-paypal-js": "^8.2.0",
