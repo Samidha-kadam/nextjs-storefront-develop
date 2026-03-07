@@ -340,14 +340,14 @@ export default function Footer() {
     <footer className="bg-[#020617] text-gray-300 mt-24">
 
       {/* Top Section */}
-      <div className="max-w-7xl mx-auto px-6 md:px-10 py-16 grid grid-cols-2 md:grid-cols-5 gap-10">
-
+      <div className="max-w-[1400px] mx-auto px-6 py-16 grid grid-cols-2 md:grid-cols-5 gap-10">
+      
         {/* Logo */}
-        <div>
+        <div className="space-y-3">
           <h2 className="text-xl font-bold text-white mb-3">
             UrbanFit
           </h2>
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-gray-400 max-w-[220px] leading-relaxed">
             Premium fashion and lifestyle products designed for comfort and style.
           </p>
         </div>

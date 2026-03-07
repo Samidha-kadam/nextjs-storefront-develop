@@ -75,6 +75,8 @@ const DefaultLayout = ({ pageProps, children }: { pageProps: any; children: Reac
                 <CustomHeader categoriesTree={pageProps.categoriesTree || []} />
                 <DialogRoot />
                 <SnackbarRoot />
+
+                {/* py: 2, flex: '1 0 auto'  */}
                 <Container maxWidth={'xl'} sx={{ py: 2, flex: '1 0 auto' }}>
                   {children}
                 </Container>

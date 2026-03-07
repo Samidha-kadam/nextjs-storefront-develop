@@ -116,7 +116,7 @@
 //   )
 // }
 
-import React from "react"
+import React, { useState } from "react"
 import { KiboImage } from "@/components/common"
 import logo from '@/public/icons/logo.png'
 import type { Maybe, PrCategory } from "@/lib/gql/types"
@@ -128,11 +128,15 @@ interface CustomHeaderProps {
 }
 
 export default function CustomHeader({ categoriesTree }: CustomHeaderProps) {
-    const router = useRouter()
+  const router = useRouter()
+
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
+
   return (
     <header className="bg-[#0F172A] text-white border-b border-gray-800">
 
-      <div className="max-w-7xl mx-auto px-6 md:px-10 py-4 flex items-center justify-between gap-6">
+      <div className="w-full px-4 md:px-10 py-4 flex items-center justify-between gap-6">
 
         {/* Logo */}
         <div 
@@ -158,7 +162,7 @@ export default function CustomHeader({ categoriesTree }: CustomHeaderProps) {
         </nav>
 
         {/* Search Bar */}
-        <div className="relative flex-1 max-w-md">
+        <div className="hidden md:flex relative flex-1 max-w-md">
 
           {/* Search Icon */}
           <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
@@ -181,6 +185,19 @@ export default function CustomHeader({ categoriesTree }: CustomHeaderProps) {
         {/* Icons */}
         <div className="flex items-center gap-5">
 
+          {/* Mobile Search Icon */}
+          <button
+            className="md:hidden hover:opacity-80"
+            onClick={() => setSearchOpen(!searchOpen)}
+          >
+            <KiboImage
+              src="/icons/searchWhite.svg"
+              alt="search"
+              width={22}
+              height={22}
+            />
+          </button>
+
           {/* Wishlist */}
           <button 
             onClick={() => router.push("/wishlist")}
@@ -195,19 +212,59 @@ export default function CustomHeader({ categoriesTree }: CustomHeaderProps) {
           </button>
 
           {/* Cart */}
-          {/* <button className="hover:opacity-80 transition">
+          <button 
+            onClick={() => router.push("/cart")}
+            className="hover:opacity-80 transition">
             <KiboImage
               src="/icons/cart.svg"
               alt="cart"
               width={22}
               height={22}
             />
-          </button> */}
-          <CartIcon size="small" />
+          </button>
+          {/* <CartIcon size="small" /> */}
+
+          {/* Hamburger */}
+          <button 
+            className="md:hidden text-2xl"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? "✕" : "☰"}
+          </button>
 
         </div>
-
       </div>
+
+      {/* Mobile Search Bar */}
+      {searchOpen && (
+        <div className="md:hidden px-4 pb-4">
+          <input
+            type="text"
+            placeholder="Search products..."
+            className="w-full px-4 py-2 rounded-md text-black outline-none"
+          />
+        </div>
+      )}
+
+      {/* Mobile Categories */}
+      {menuOpen && (
+        <div className="md:hidden bg-[#0F172A] border-t border-gray-800 px-4 py-4 flex flex-col gap-4">
+      
+          {categoriesTree?.map((category) => (
+            <button
+              key={category?.categoryCode}
+              className="text-sm text-left hover:text-gray-300 transition"
+              onClick={() => {
+                router.push(`/category/${category?.categoryCode}`)
+                setMenuOpen(false)
+              }}
+            >
+              {category?.content?.name}
+            </button>
+          ))}
+      
+        </div>
+      )}
 
     </header>
   )
