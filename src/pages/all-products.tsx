@@ -9,6 +9,10 @@ import { KiboImage } from '@/components/common'
 const AllProductsPage: NextPage = () => {
 
   const { data, isLoading, isError } = useProducts({ pageSize: 20})
+
+  const router = useRouter()
+  const search = (router.query.search as string) || ""
+  
   const scrollRef = useRef<HTMLDivElement>(null)
 
   const scroll = (direction: 'left' | 'right') => {
@@ -39,7 +43,15 @@ const AllProductsPage: NextPage = () => {
     )
   }
 
-  const products = (data.items ?? []).slice(0, 12)
+  const products = (data.items ?? [])
+    .filter((product) => {
+      const name = productGetters
+        .getName(product as Product)
+        .toLowerCase()
+  
+      return name.includes(search.toLowerCase())
+    })
+    .slice(0, 12)
 
   if (products.length === 0) {
     return (
@@ -50,8 +62,6 @@ const AllProductsPage: NextPage = () => {
       </div>
     )
   }
-
-  const router = useRouter()
 
   const handleViewProduct = (productCode: string) => {
     router.push(`/product/${productCode}`)
@@ -68,20 +78,7 @@ const AllProductsPage: NextPage = () => {
           </h2>
         </div> 
 
-        <div className="relative">
-          {/* <button
-            onClick={() => scroll('left')}
-            className="absolute -left-5 top-[45%] z-30 bg-white shadow-md rounded-full w-10 h-10 flex items-center justify-center hover:bg-gray-100"
-          > */}
-          {/* top-1/2 -translate-y-1/2 z-20 */}
-            {/* <KiboImage
-              src="/icons/leftArrow.svg"
-              alt="left"
-              width={20}
-              height={20}
-            /> */}
-          {/* </button> */}
-
+        <div className="relative w-full">
           <div
             ref={scrollRef}
             className="flex gap-6 overflow-x-auto scroll-smooth pb-4 scrollbar-hide"
@@ -120,7 +117,8 @@ const AllProductsPage: NextPage = () => {
                   "
                 >
                   {/* Image */}
-                  <div className="h-56 bg-gray-50 flex items-center justify-center p-6 border-b rounded-t-xl">
+                  <div className="h-56 flex items-center justify-center p-6 border-b rounded-t-xl overflow-hidden">
+                    {/* border-b overflow-hidden rounded-t-xl bg-gray-50*/}
                     <button
                       type="button"
                       aria-label="Add to wishlist"
@@ -145,7 +143,7 @@ const AllProductsPage: NextPage = () => {
                       <img
                         src={imageUrl}
                         alt={name}
-                        className="max-h-full object-contain rounded-t-xl"
+                        className="max-h-full object-contain"
                       />
                     )}
                   </div>
@@ -200,20 +198,7 @@ const AllProductsPage: NextPage = () => {
                 </div>
               )
             })}
-          </div>
-
-          {/* <button
-            onClick={() => scroll('right')}
-            className="absolute -right-5 top-[45%] z-30 bg-white shadow-md rounded-full w-10 h-10 flex items-center justify-center hover:bg-gray-100"
-          >
-            {/* top-1/2 -translate-y-1/2 z-20 */}
-            {/* <KiboImage
-              src="/icons/rightArrow.svg"
-              alt="right"
-              width={20}
-              height={20}
-            /> */}
-          {/* </button> */} 
+          </div> 
         </div>
       </section>
     </div>

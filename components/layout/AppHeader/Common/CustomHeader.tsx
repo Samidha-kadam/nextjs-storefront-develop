@@ -132,6 +132,7 @@ export default function CustomHeader({ categoriesTree }: CustomHeaderProps) {
 
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
+  const [search, setSearch] = useState("")
 
   return (
     <header className="bg-[#0F172A] text-white border-b border-gray-800">
@@ -177,6 +178,20 @@ export default function CustomHeader({ categoriesTree }: CustomHeaderProps) {
           <input
             type="text"
             placeholder="Search products..."
+            value={search}
+            onChange={(e) => {
+              const value = e.target.value
+              setSearch(value)
+          
+              router.push(
+                {
+                  pathname: "/all-products",
+                  query: value ? { search: value } : {},
+                },
+                undefined,
+                { shallow: true }
+              )
+            }}
             className="w-full pl-10 pr-4 py-2 text-sm rounded-md bg-white text-black outline-none"
           />
         
